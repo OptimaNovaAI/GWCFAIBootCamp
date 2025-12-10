@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWCF AI Boot Camp | Follow-Up Resources</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0D3B45;
+            --primary-light: #145A68;
+            --accent: #B8860B;
+            --accent-light: #D4A849;
+            --accent-glow: rgba(184, 134, 11, 0.15);
+            --surface: #FAFBFC;
+            --surface-elevated: #FFFFFF;
+            --text-primary: #0A1F24;
+            --text-secondary: #4A5E63;
+            --text-muted: #7A8F94;
+            --border: rgba(13, 59, 69, 0.08);
+            --border-strong: rgba(13, 59, 69, 0.15);
+            --success: #0A6847;
+            --warning: #B8860B;
+            --danger: #9E2B25;
+            --gradient-hero: linear-gradient(135deg, #0D3B45 0%, #1A5A68 50%, #0D3B45 100%);
+            --gradient-gold: linear-gradient(135deg, #B8860B 0%, #D4A849 100%);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+            --shadow-xl: 0 24px 60px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Outfit', -apple-system, sans-serif;
+            background: var(--surface);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+        
+        /* Hero */
+        .hero {
+            background: var(--gradient-hero);
+            min-height: 480px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 50% at 20% 40%, rgba(184, 134, 11, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--surface) 0%, transparent 100%);
+        }
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 0.625rem 1.25rem;
+            border-radius: 100px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        .hero-badge .dot { width: 4px; height: 4px; background: var(--accent-light); border-radius: 50%; }
+        .hero h1 { color: #FFF; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 1.25rem; }
+        .hero-subtitle { color: rgba(255,255,255,0.8); font-size: 1.125rem; max-width: 640px; line-height: 1.7; font-weight: 300; }
+        .hero-meta { display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+        .hero-meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+        .hero-meta-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); font-weight: 600; }
+        .hero-meta-value { color: rgba(255,255,255,0.9); font-weight: 500; }
+        
+        /* Message Card */
+        .message-card { max-width: 1200px; margin: -4rem auto 0; padding: 0 2rem; position: relative; z-index: 10; }
+        .message-card-inner {
+            background: var(--surface-elevated);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 2rem 2.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            border: 1px solid var(--border);
+        }
+        .message-icon {
+            width: 48px; height: 48px;
+            background: var(--accent-glow);
+            border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+        .message-content h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .message-content p { color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+        
+        /* Nav */
+        .nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            overflow-x: auto;
+        }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .nav-link {
+            padding: 1.125rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 1.25rem; right: 1.25rem;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.2s;
+        }
+        .nav-link:hover { color: var(--text-primary); }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .nav-link.featured {
+            background: var(--gradient-gold);
+            color: white;
+            border-radius: 100px;
+            margin: 0.75rem 0;
+            padding: 0.625rem 1.25rem;
+        }
+        .nav-link.featured::after { display: none; }
+        .nav-link.featured:hover { opacity: 0.9; color: white; }
+        
+        /* Main */
+        .main { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+        .section { margin-bottom: 5rem; }
+        .section-header { margin-bottom: 2.5rem; }
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        .section-title { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 0.5rem; }
+        .section-subtitle { font-size: 1rem; color: var(--text-muted); max-width: 600px; }
+        
+        /* Roadmap */
+        .roadmap {
+            background: var(--surface-elevated);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+        .roadmap-header {
+            background: var(--gradient-hero);
+            padding: 2.5rem;
+            position: relative;
+        }
+        .roadmap-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 60%; height: 200%;
+            background: radial-gradient(ellipse, rgba(184,134,11,0.1) 0%, transparent 60%);
+        }
+        .roadmap-header h3 { color: white; font-size: 1.75rem; margin-bottom: 0.5rem; position: relative; }
+        .roadmap-header p { color: rgba(255,255,255,0.8); position: relative; }
+        .roadmap-phases { display: grid; grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 900px) { .roadmap-phases { grid-template-columns: 1fr; } }
+        .phase { padding: 2rem; position: relative; }
+        .phase:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 2rem; bottom: 2rem; right: 0;
+            width: 1px;
+            background: var(--border-strong);
+        }
+        @media (max-width: 900px) {
+            .phase:not(:last-child)::after { top: auto; bottom: 0; left: 2rem; right: 2rem; width: auto; height: 1px; }
+        }
+        .phase-indicator { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .phase-number {
+            width: 40px; height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+        }
+        .phase-title { font-weight: 600; font-size: 1.125rem; }
+        .phase-duration { font-size: 0.8125rem; color: var(--text-muted); }
+        .phase-tasks { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+        .phase-tasks li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+        .phase-tasks li::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+        .phase-goal {
+            margin-top: 1.25rem;
+            padding: 1rem;
+            background: var(--accent-glow);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent);
+        }
+        .phase-goal-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 0.25rem; }
+        .phase-goal-text { font-size: 0.875rem; color: var(--text-primary); font-weight: 500; }
+        
+        /* CTA Banner */
+        .cta-banner {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, rgba(184,134,11,0.08) 0%, rgba(184,134,11,0.02) 100%);
+            border: 1px solid rgba(184,134,11,0.2);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .cta-content h4 { font-family: 'Outfit', sans-serif; font-weight: 600; margin-bottom: 0.25rem; }
+        .cta-content p { font-size: 0.875rem; color: var(--text-secondary); }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(13,59,69,0.25); }
+        .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); }
+        .btn-gold { background: var(--gradient-gold); color: white; box-shadow: 0 2px 8px rgba(184,134,11,0.3); }
+        .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(184,134,11,0.4); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border-strong); }
+        .btn-outline:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        /* Cards */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            transition: all 0.3s;
+        }
+        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+        .card-title { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.0625rem; }
+        .badge {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.375rem 0.75rem;
+            border-radius: 100px;
+        }
+        .badge-new { background: rgba(10,104,71,0.1); color: var(--success); }
+        .badge-template { background: rgba(13,59,69,0.08); color: var(--primary); }
+        .badge-tool { background: var(--accent-glow); color: var(--accent); }
+        .card-description { font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: gap 0.2s;
+        }
+        .card-link:hover { gap: 0.75rem; }
+        
+        /* Accordion */
+        .accordion {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .accordion-item { border-bottom: 1px solid var(--border); }
+        .accordion-item:last-child { border-bottom: none; }
+        .accordion-trigger {
+            width: 100%;
+            padding: 1.5rem 1.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: background 0.2s;
+            text-align: left;
+        }
+        .accordion-trigger:hover { background: rgba(13,59,69,0.02); }
+        .accordion-trigger-content { display: flex; align-items: center; gap: 1rem; }
+        .accordion-icon {
+            width: 40px; height: 40px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+        .accordion-title { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1rem; }
+        .accordion-chevron { width: 24px; height: 24px; color: var(--text-muted); transition: transform 0.3s; }
+        .accordion-item.active .accordion-chevron { transform: rotate(180deg); }
+        .accordion-content { display: none; padding: 0 1.75rem 1.75rem 4.75rem; }
+        .accordion-item.active .accordion-content { display: block; }
+        .accordion-content p { font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .code-block {
+            background: var(--text-primary);
+            color: #E8F0F2;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            font-family: 'SF Mono', Consolas, monospace;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        /* Ethics Cards */
+        .ethics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+        .ethics-card {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            position: relative;
+        }
+        .ethics-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+        .ethics-card.green::before { background: linear-gradient(90deg, #0A6847, #10B981); }
+        .ethics-card.yellow::before { background: linear-gradient(90deg, #B8860B, #F59E0B); }
+        .ethics-card.red::before { background: linear-gradient(90deg, #9E2B25, #EF4444); }
+        .ethics-verdict {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+        .ethics-card.green .ethics-verdict { color: var(--success); }
+        .ethics-card.yellow .ethics-verdict { color: var(--warning); }
+        .ethics-card.red .ethics-verdict { color: var(--danger); }
+        .ethics-scenario { font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.4; }
+        .ethics-explanation { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; }
+        
+        /* Highlight Card */
+        .highlight-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            color: white;
+        }
+        .highlight-card h4 { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.125rem; margin-bottom: 1rem; }
+        .highlight-card p { font-size: 0.9375rem; line-height: 1.7; opacity: 0.9; }
+        .highlight-card strong { color: var(--accent-light); }
+        
+        /* Cost Table */
+        .table-wrapper {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .cost-table { width: 100%; border-collapse: collapse; }
+        .cost-table thead { background: var(--primary); }
+        .cost-table th {
+            padding: 1.125rem 1.25rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: white;
+        }
+        .cost-table td {
+            padding: 1.125rem 1.25rem;
+            font-size: 0.9375rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        .cost-table tbody tr:hover { background: rgba(13,59,69,0.02); }
+        .tool-name { font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem; }
+        .rec-tag {
+            font-size: 0.625rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        .price-free { color: var(--success); font-weight: 600; }
+        
+        /* Exercise Details */
+        .exercise-details { margin-top: 1.25rem; }
+        .exercise-details summary {
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .exercise-details[open] summary { margin-bottom: 1rem; }
+        .exercise-content {
+            background: rgba(13,59,69,0.03);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+        .exercise-content p { font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .prompt-box {
+            background: var(--text-primary);
+            color: #E8F0F2;
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            font-family: 'SF Mono', Consolas, monospace;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+        }
+        
+        /* Contact */
+        .contact-section {
+            background: var(--gradient-hero);
+            border-radius: var(--radius-xl);
+            padding: 4rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 100% 50% at 50% 0%, rgba(184,134,11,0.1) 0%, transparent 60%);
+        }
+        .contact-section h3 { color: white; font-size: 2rem; margin-bottom: 0.75rem; position: relative; }
+        .contact-section > p { color: rgba(255,255,255,0.8); font-size: 1.0625rem; margin-bottom: 2.5rem; position: relative; }
+        .contact-grid { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; position: relative; }
+        .contact-item { text-align: center; }
+        .contact-item-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); font-weight: 700; margin-bottom: 0.5rem; }
+        .contact-item a { color: white; text-decoration: none; font-weight: 600; }
+        .contact-item a:hover { opacity: 0.8; }
+        
+        /* Footer */
+        .footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); }
+        .footer p { font-size: 0.875rem; color: var(--text-muted); }
+        .footer-brand { font-weight: 600; color: var(--text-secondary); }
+        
+        @media (max-width: 768px) {
+            .hero-content { padding: 3rem 1.5rem 5rem; }
+            .message-card { padding: 0 1rem; }
+            .message-card-inner { flex-direction: column; padding: 1.5rem; }
+            .main { padding: 3rem 1rem; }
+            .cta-banner { flex-direction: column; text-align: center; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .contact-section { padding: 3rem 1.5rem; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section { animation: fadeInUp 0.8s ease both; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>Greater Washington Community Foundation</span>
+                <span class="dot"></span>
+                <span>OptimaNova AI</span>
+            </div>
+            <h1>AI Boot Camp<br>Follow-Up Resources</h1>
+            <p class="hero-subtitle">Thank you for joining us on December 3rd. Based on your feedback, we've built this comprehensive resource hub with everything promised and more.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Workshop Date</span>
+                    <span class="hero-meta-value">December 3, 2025</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Resources Published</span>
+                    <span class="hero-meta-value">December 10, 2025</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="message-card">
+        <div class="message-card-inner">
+            <div class="message-icon">💬</div>
+            <div class="message-content">
+                <h2>A Note from Joe Paul, OptimaNova AI</h2>
+                <p>We heard you. Several attendees wanted more hands-on activities, a concrete 90-day plan, and AI policy templates. This resource hub delivers on those commitments. Whether you rated the session excellent or felt it fell short, these materials are designed to give every participant the practical tools they came for.</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#roadmap" class="nav-link featured">90-Day Plan</a>
+            <a href="#policy" class="nav-link">AI Policy Templates</a>
+            <a href="#ethics" class="nav-link">Ethics Framework</a>
+            <a href="#tools" class="nav-link">Tool & Cost Guide</a>
+            <a href="#exercises" class="nav-link">Hands-On Exercises</a>
+            <a href="#contact" class="nav-link">Get Support</a>
+        </div>
+    </nav>
+
+    <main class="main">
+        <!-- 90-Day Roadmap -->
+        <section id="roadmap" class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">📋 Implementation Roadmap</div>
+                <h2 class="section-title">Your 90-Day AI Implementation Plan</h2>
+                <p class="section-subtitle">The actionable plan you were promised. Follow this week by week to go from curious to capable.</p>
+            </div>
+            <div class="roadmap">
+                <div class="roadmap-header">
+                    <h3>From Curious to Capable in 90 Days</h3>
+                    <p>This isn't about becoming an AI expert. It's about making AI work for your mission.</p>
+                </div>
+                <div class="roadmap-phases">
+                    <div class="phase">
+                        <div class="phase-indicator">
+                            <div class="phase-number">1</div>
+                            <div>
+                                <div class="phase-title">Experiment</div>
+                                <div class="phase-duration">Days 1–14</div>
+                            </div>
+                        </div>
+                        <ul class="phase-tasks">
+                            <li>Pick ONE repetitive weekly task (emails, meeting notes, research)</li>
+                            <li>Try Claude or ChatGPT to assist with it</li>
+                            <li>Use the CRAFT framework for prompts</li>
+                            <li>Track: Time spent, quality, what worked</li>
+                        </ul>
+                        <div class="phase-goal">
+                            <div class="phase-goal-label">Goal</div>
+                            <div class="phase-goal-text">Find one task where AI saves you 30+ minutes per week</div>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-indicator">
+                            <div class="phase-number">2</div>
+                            <div>
+                                <div class="phase-title">Systematize</div>
+                                <div class="phase-duration">Days 15–45</div>
+                            </div>
+                        </div>
+                        <ul class="phase-tasks">
+                            <li>Draft your org's AI usage policy (templates below)</li>
+                            <li>Create a prompt library for winning use cases</li>
+                            <li>Train 1–2 colleagues on what you learned</li>
+                            <li>Evaluate: Do you need paid tools?</li>
+                        </ul>
+                        <div class="phase-goal">
+                            <div class="phase-goal-label">Goal</div>
+                            <div class="phase-goal-text">Have a documented process anyone can follow</div>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-indicator">
+                            <div class="phase-number">3</div>
+                            <div>
+                                <div class="phase-title">Scale</div>
+                                <div class="phase-duration">Days 46–90</div>
+                            </div>
+                        </div>
+                        <ul class="phase-tasks">
+                            <li>Roll out to broader team with documented process</li>
+                            <li>Measure impact: hours saved, quality improvements</li>
+                            <li>Share wins with leadership and board</li>
+                            <li>Identify your next AI initiative</li>
+                        </ul>
+                        <div class="phase-goal">
+                            <div class="phase-goal-label">Goal</div>
+                            <div class="phase-goal-text">AI is part of team workflow, not a novelty</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cta-banner">
+                <div class="cta-content">
+                    <h4>📋 Download the 90-Day Worksheet</h4>
+                    <p>A printable tracker with weekly checkboxes, prompts to try, and space for notes.</p>
+                </div>
+                <a href="#" class="btn btn-gold">Download Worksheet →</a>
+            </div>
+        </section>
+
+        <!-- AI Policy Templates -->
+        <section id="policy" class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">📜 Policy Templates</div>
+                <h2 class="section-title">AI Policy Templates for Nonprofits</h2>
+                <p class="section-subtitle">Ready-to-adapt policies for your organization. Copy, customize, implement.</p>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-trigger-content">
+                            <div class="accordion-icon">📄</div>
+                            <span class="accordion-title">Basic AI Usage Policy (1-Page Starter)</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p>For organizations just getting started. Covers the essentials without overwhelming your team.</p>
+                        <div class="code-block">[ORGANIZATION NAME] AI USAGE POLICY
+Effective Date: [DATE]
+
+PURPOSE
+This policy provides guidelines for staff use of artificial intelligence (AI) tools to enhance our work while protecting client privacy and organizational integrity.
+
+APPROVED USES
+✓ Drafting and editing internal documents, emails, and communications
+✓ Research and information gathering on public topics
+✓ Brainstorming ideas and creating outlines
+✓ Summarizing publicly available information
+✓ Creating templates and standardized content
+
+PROHIBITED USES
+✗ Entering any client names, case numbers, or personally identifiable information
+✗ Uploading confidential donor information or giving histories
+✗ Using AI outputs without human review before external sharing
+✗ Making AI-generated decisions about client services without staff oversight
+✗ Representing AI-generated content as original work without disclosure when appropriate
+
+DATA PROTECTION RULES
+1. Use only organization-approved AI tools
+2. When in doubt, anonymize: Replace real names with placeholders like "Client A"
+3. Never paste sensitive documents into free AI tools
+4. Review all AI outputs before sending externally
+
+DISCLOSURE
+Staff should use professional judgment about when to disclose AI assistance.
+
+QUESTIONS?
+Contact: [DESIGNATED PERSON]
+
+This policy will be reviewed annually.</div>
+                        <button class="btn btn-outline" style="margin-top: 1rem;" onclick="copyToClipboard(this.previousElementSibling)">Copy Template</button>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-trigger-content">
+                            <div class="accordion-icon">📋</div>
+                            <span class="accordion-title">Comprehensive AI Governance Framework</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p>For organizations ready for a more detailed policy. Includes roles, responsibilities, and review processes.</p>
+                        <div class="code-block">[ORGANIZATION NAME] AI GOVERNANCE FRAMEWORK
+Version 1.0 | Effective: [DATE]
+
+1. SCOPE & DEFINITIONS
+This framework governs the use of generative AI tools including: ChatGPT, Claude, Gemini, Microsoft Copilot, and similar large language models.
+
+2. GOVERNANCE STRUCTURE
+AI Lead: [TITLE] - Responsible for policy updates, tool evaluation, staff training
+Department Heads: Responsible for ensuring team compliance
+All Staff: Responsible for following guidelines and reporting concerns
+
+3. APPROVED TOOLS
+Tier 1 (General Use): ChatGPT, Claude, Gemini free versions - for non-sensitive work
+Tier 2 (Enhanced Privacy): [Paid tools] - for work involving aggregated data
+Tier 3 (Prohibited): Any tool not explicitly approved
+
+4. USE CASE CLASSIFICATIONS
+
+GREEN LIGHT (No approval needed):
+- Drafting external communications
+- Research on public topics
+- Creating templates and brainstorming
+
+YELLOW LIGHT (Supervisor approval):
+- Analyzing anonymized program data
+- Creating donor communication templates
+- Drafting grant narratives
+
+RED LIGHT (Prohibited):
+- Any use involving identifiable client data
+- Uploading confidential documents
+- Automated decisions about services
+
+5. QUALITY ASSURANCE
+All AI-assisted content must be reviewed by a human, fact-checked, and edited for organizational voice.
+
+6. TRAINING REQUIREMENTS
+All staff must complete AI basics training. Annual refresher required.
+
+7. REVIEW CYCLE
+This framework will be reviewed quarterly for the first year, then annually.</div>
+                        <button class="btn btn-outline" style="margin-top: 1rem;" onclick="copyToClipboard(this.previousElementSibling)">Copy Template</button>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="accordion-trigger-content">
+                            <div class="accordion-icon">✍️</div>
+                            <span class="accordion-title">Staff AI Acknowledgment Form</span>
+                        </div>
+                        <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Have staff sign this after training to document understanding and agreement.</p>
+                        <div class="code-block">AI TOOLS ACKNOWLEDGMENT FORM
+
+I, _________________________, acknowledge that I have:
+
+□ Read and understood [ORGANIZATION NAME]'s AI Usage Policy
+□ Completed the required AI training session
+□ Understand the difference between approved and prohibited uses
+□ Know who to contact with questions ([NAME/TITLE])
+
+I agree to:
+
+□ Only use approved AI tools for work purposes
+□ Never enter client personally identifiable information into AI tools
+□ Review all AI-generated content before external use
+□ Report any concerns or potential policy violations
+□ Stay current on policy updates and additional training
+
+I understand that violations of this policy may result in disciplinary action.
+
+Signature: _________________________  Date: ____________
+Print Name: _________________________
+Supervisor: _________________________  Date: ____________</div>
+                        <button class="btn btn-outline" style="margin-top: 1rem;" onclick="copyToClipboard(this.previousElementSibling)">Copy Template</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ethics Framework -->
+        <section id="ethics" class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">⚖️ Ethics Framework</div>
+                <h2 class="section-title">Ethics Decision Framework</h2>
+                <p class="section-subtitle">Real scenarios with clear guidance. Green means go, yellow means proceed with caution, red means stop.</p>
+            </div>
+            <div class="ethics-grid">
+                <div class="ethics-card green">
+                    <div class="ethics-verdict">✓ Green Light</div>
+                    <div class="ethics-scenario">Drafting volunteer recruitment emails using AI</div>
+                    <p class="ethics-explanation">No sensitive data involved. General communications are safe. Just review for accuracy and your org's voice.</p>
+                </div>
+                <div class="ethics-card green">
+                    <div class="ethics-verdict">✓ Green Light</div>
+                    <div class="ethics-scenario">Analyzing anonymized program outcome data</div>
+                    <p class="ethics-explanation">If data is truly anonymized (no names, no unique identifiers), analysis is appropriate.</p>
+                </div>
+                <div class="ethics-card yellow">
+                    <div class="ethics-verdict">⚠ Needs Guardrails</div>
+                    <div class="ethics-scenario">Creating personalized donor thank-yous using giving history</div>
+                    <p class="ethics-explanation">Use templates with placeholders like "[DONOR NAME]" rather than pasting actual donor data. Mail merge later.</p>
+                </div>
+                <div class="ethics-card yellow">
+                    <div class="ethics-verdict">⚠ Needs Guardrails</div>
+                    <div class="ethics-scenario">Using AI to help draft grant narratives</div>
+                    <p class="ethics-explanation">Safe for program descriptions and public data. Never paste funder login info, internal financials, or client case studies.</p>
+                </div>
+                <div class="ethics-card red">
+                    <div class="ethics-verdict">✗ Do Not Do</div>
+                    <div class="ethics-scenario">Pasting client case notes into ChatGPT for summaries</div>
+                    <p class="ethics-explanation">Client information is confidential. Even "summarize this" with real case notes violates privacy.</p>
+                </div>
+                <div class="ethics-card red">
+                    <div class="ethics-verdict">✗ Do Not Do</div>
+                    <div class="ethics-scenario">Uploading refugee documents to AI for translation</div>
+                    <p class="ethics-explanation">Immigration documents contain highly sensitive PII. Use professional translation services instead.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <h4>The Universal Test: Before Using AI, Ask Yourself</h4>
+                <p><strong>1.</strong> Would I be comfortable if this data appeared in a news article? If not, don't paste it.<br><br><strong>2.</strong> Could this information identify a specific person? If yes, anonymize it first.<br><br><strong>3.</strong> Am I the right person to make this judgment call? If unsure, ask your supervisor.</p>
+            </div>
+        </section>
+
+        <!-- Tool & Cost Guide -->
+        <section id="tools" class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">🛠️ Tool & Cost Guide</div>
+                <h2 class="section-title">AI Tools & Budget Guide for Nonprofits</h2>
+                <p class="section-subtitle">What to use, what it costs, and recommendations by organization size.</p>
+            </div>
+            <div class="table-wrapper">
+                <table class="cost-table">
+                    <thead>
+                        <tr>
+                            <th>Tool</th>
+                            <th>Best For</th>
+                            <th>Free Tier</th>
+                            <th>Paid Tier</th>
+                            <th>Our Take</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tool-name">ChatGPT <span class="rec-tag">Recommended</span></span></td>
+                            <td>General writing, research</td>
+                            <td class="price-free">Free (GPT-4o mini)</td>
+                            <td>$20/mo</td>
+                            <td>Start here. Free tier is powerful enough for most needs.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tool-name">Claude <span class="rec-tag">Recommended</span></span></td>
+                            <td>Long documents, nuanced writing</td>
+                            <td class="price-free">Free (limited)</td>
+                            <td>$20/mo</td>
+                            <td>Excellent for grant writing. Often more thoughtful.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tool-name">Microsoft Copilot</span></td>
+                            <td>Office 365 integration</td>
+                            <td class="price-free">Free basic</td>
+                            <td>$30/user/mo</td>
+                            <td>Worth it only if you're Microsoft-heavy.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tool-name">Gemini</span></td>
+                            <td>Google Workspace users</td>
+                            <td class="price-free">Free</td>
+                            <td>$20/mo</td>
+                            <td>Good if you're a Google shop.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tool-name">Otter.ai</span></td>
+                            <td>Meeting transcription</td>
+                            <td class="price-free">300 min/mo</td>
+                            <td>$10–20/mo</td>
+                            <td>Game-changer for meeting notes.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tool-name">Instrumentl</span></td>
+                            <td>Grant research</td>
+                            <td>None</td>
+                            <td>$179+/mo</td>
+                            <td>Expensive but worth it for grant-heavy orgs.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cards-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Budget: $0–50/month</span>
+                        <span class="badge badge-template">Small Org</span>
+                    </div>
+                    <p class="card-description"><strong>Recommended:</strong> ChatGPT or Claude free tier + Otter.ai free + Canva free. Covers 80% of nonprofit AI needs at zero cost.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Budget: $50–200/month</span>
+                        <span class="badge badge-template">Mid-Size</span>
+                    </div>
+                    <p class="card-description"><strong>Recommended:</strong> ChatGPT Plus + Claude Pro for key staff + Otter.ai Pro. About $70/person for power users.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Budget: $200+/month</span>
+                        <span class="badge badge-template">Larger Org</span>
+                    </div>
+                    <p class="card-description"><strong>Consider adding:</strong> Microsoft Copilot for org-wide integration, Instrumentl for grants. Evaluate ROI quarterly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hands-On Exercises -->
+        <section id="exercises" class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">💻 Hands-On Practice</div>
+                <h2 class="section-title">Hands-On Practice Exercises</h2>
+                <p class="section-subtitle">The interactive activities we ran short on time for. Try these at your own pace.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Exercise 1: Draft a Grant LOI</span>
+                        <span class="badge badge-new">Start Here</span>
+                    </div>
+                    <p class="card-description">Use the CRAFT framework to draft a Letter of Intent. We've provided a sample prompt.</p>
+                    <details class="exercise-details">
+                        <summary>View Exercise →</summary>
+                        <div class="exercise-content">
+                            <p><strong>Scenario:</strong> You run an after-school tutoring program and want to apply for $25,000.</p>
+                            <div class="prompt-box">[Context] I run an after-school tutoring nonprofit in Washington DC serving 150 students from low-income families. 5-year track record, $400K annual budget.
+
+[Role] Act as an experienced grant writer.
+
+[Ask] Draft a 300-word Letter of Intent for a $25,000 general operating grant from a community foundation prioritizing education equity.
+
+[Format] Include: org overview, need statement, proposed use of funds, expected outcomes.
+
+[Tone] Professional but warm. Show passion without being melodramatic.</div>
+                            <p><strong>After you get a result:</strong> Edit to match your org's voice. Never send AI output without personalization.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Exercise 2: Donor Thank-You Templates</span>
+                        <span class="badge badge-tool">Template</span>
+                    </div>
+                    <p class="card-description">Create templates that feel personal without compromising donor data.</p>
+                    <details class="exercise-details">
+                        <summary>View Exercise →</summary>
+                        <div class="exercise-content">
+                            <p><strong>The Safe Way:</strong> Use placeholders, not real donor data.</p>
+                            <div class="prompt-box">Create 3 versions of a donor thank-you letter for [ORG NAME], a youth mentoring nonprofit. Use placeholders I'll mail-merge later:
+
+- [DONOR_FIRST_NAME]
+- [GIFT_AMOUNT]
+- [GIVING_HISTORY: first-time / returning / major donor]
+
+Version 1: First-time donors
+Version 2: Returning donors
+Version 3: Major donors ($1,000+)
+
+Tone: Warm, specific about impact. Under 200 words each.</div>
+                        </div>
+                    </details>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Exercise 3: Turn Data into Story</span>
+                        <span class="badge badge-tool">Intermediate</span>
+                    </div>
+                    <p class="card-description">Transform program statistics into compelling narrative for board reports.</p>
+                    <details class="exercise-details">
+                        <summary>View Exercise →</summary>
+                        <div class="exercise-content">
+                            <div class="prompt-box">I have program data to turn into a board narrative:
+
+- 150 students served (up from 120)
+- 85% attendance rate
+- 92% improved reading scores
+- 78% parents reported better homework completion
+- 3 students got full college scholarships
+
+Write a 2-paragraph narrative that:
+1. Leads with impact, not process
+2. Includes a composite student success example
+3. Connects data to mission
+4. Ends with forward momentum</div>
+                        </div>
+                    </details>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Exercise 4: Build Your Prompt Library</span>
+                        <span class="badge badge-new">Essential</span>
+                    </div>
+                    <p class="card-description">Create a reusable document of your organization's best prompts.</p>
+                    <details class="exercise-details">
+                        <summary>View Exercise →</summary>
+                        <div class="exercise-content">
+                            <p><strong>Create a shared doc with sections for:</strong></p>
+                            <p>📧 <strong>Communications:</strong> Newsletter, social media, emails<br>💰 <strong>Fundraising:</strong> Thank-yous, grants, appeals<br>📊 <strong>Operations:</strong> Agendas, policies, job descriptions</p>
+                            <p><strong>For each prompt, document:</strong> The exact prompt that worked, which tool, what to customize, and mistakes to avoid.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Resources -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-eyebrow">📚 Additional Resources</div>
+                <h2 class="section-title">Continue Your AI Journey</h2>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">NTEN Resources</div>
+                    <p class="card-description">Deep dives into responsible AI for mission-driven organizations.</p>
+                    <a href="https://www.nten.org" class="card-link" target="_blank">Visit NTEN →</a>
+                </div>
+                <div class="card">
+                    <div class="card-title">TechSoup Discounts</div>
+                    <p class="card-description">Nonprofit discounts on enterprise AI tools.</p>
+                    <a href="https://www.techsoup.org" class="card-link" target="_blank">Explore Discounts →</a>
+                </div>
+                <div class="card">
+                    <div class="card-title">Candid AI Resources</div>
+                    <p class="card-description">Foundation perspectives on AI in the social sector.</p>
+                    <a href="https://candid.org" class="card-link" target="_blank">View Resources →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="contact-section">
+                <h3>Questions? We're Here to Help.</h3>
+                <p>This is a partnership, not a one-time event. Reach out for support.</p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-item-label">OptimaNova AI</div>
+                        <a href="mailto:info@optimanova.ai">info@optimanova.ai</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">Schedule Office Hours</div>
+                        <a href="https://calendly.com/joepaul11/optimanova-ai-collaborative-conversations" target="_blank">Book a 30-min call</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">GWCF Contact</div>
+                        <a href="mailto:info@thecommunityfoundation.org">info@thecommunityfoundation.org</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><span class="footer-brand">Greater Washington Community Foundation × OptimaNova AI</span> | December 2025</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Built with care by Joe Paul. Because your mission deserves Fortune 500 tools.</p>
+    </footer>
+
+    <script>
+        function toggleAccordion(trigger) {
+            const item = trigger.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+        function copyToClipboard(element) {
+            navigator.clipboard.writeText(element.textContent).then(() => {
+                const btn = element.nextElementSibling;
+                const orig = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                btn.style.background = 'var(--success)';
+                btn.style.color = 'white';
+                setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 2000);
+            });
+        }
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const nav = document.querySelector('.nav').offsetHeight;
+                        window.scrollTo({ top: target.offsetTop - nav - 20, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
